@@ -1,0 +1,13 @@
+{
+  "name": "whats-next-task-planner",
+  "version": "1.0.0",
+  "description": "A beginner-friendly command-line task planner.",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "chalk": "^5.4.1"
+  }
+}
