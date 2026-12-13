@@ -4,8 +4,10 @@ import path from 'node:path';
 import { loadTasks, saveTasks } from './storage.js';
 import { addTask, completeTask, deleteTask, listTasks } from './tasks.js';
 
+// This json file contains all the tasks.
 const tasksFilePath = fileURLToPath(new URL('../data/tasks.json', import.meta.url));
 
+// Help command
 function showHelp() {
   console.log(chalk.bold.cyan("WHAT'S NEXT? — A SIMPLE TASK PLANNER"));
   console.log('\nCommands:');
@@ -20,6 +22,7 @@ function showHelp() {
   console.log('  npm start -- done 1');
 }
 
+// This function takes a string (which should be a task id) and parses it.
 function parseTaskId(value) {
   if (!value || !/^\d+$/.test(value) || Number(value) < 1) {
     throw new Error('Please provide a valid task ID, such as 1.');
@@ -28,7 +31,9 @@ function parseTaskId(value) {
   return Number(value);
 }
 
+// The main function responsible for running a command.
 async function runCommand(command, argumentsList) {
+  // Detect if help command is called
   if (!command || command.toLowerCase() === 'help') {
     showHelp();
     return;
@@ -108,6 +113,9 @@ async function runCommand(command, argumentsList) {
   throw new Error(`Unknown command: ${command}. Run "npm start -- help" to see available commands.`);
 }
 
+// process.argv is an array containing the cmd line arguments 
+// So if you run "node index.js arg1 arg2", then argv = ["node", "index.js", "arg1", "arg2"]
+// We remove the first 2 elements by calling slice(2)
 const [command, ...argumentsList] = process.argv.slice(2);
 
 try {
