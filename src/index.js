@@ -7,6 +7,28 @@ import { addTask, completeTask, deleteTask, listTasks } from './tasks.js';
 // This json file contains all the tasks.
 const tasksFilePath = fileURLToPath(new URL('../data/tasks.json', import.meta.url));
 
+function parsePriorityArgs(arguementsList) {
+  const titleParts = [];
+  let priority;
+
+  for (let i = 0; i < arguementsList.length; i++) {
+    const arg = arguementsList[i];
+    if (arg === '--priority') {
+      const value = arguementsList[i + 1];
+      if (!value || !['low', 'medium', 'high'].includes(value.toLowerCase())) {
+      throw new Error('Please provide a valid priority value: low, medium, or high.');
+      }
+      priority = value.toLowerCase();
+      i++;
+    }
+    titleParts.push(arg);
+  }
+  return {
+    title: titleParts.join(' '),
+    priority
+  };
+}
+
 // Help command
 function showHelp() {
   console.log(chalk.bold.cyan("WHAT'S NEXT? — A SIMPLE TASK PLANNER"));
